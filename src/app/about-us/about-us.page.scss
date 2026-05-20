@@ -1,0 +1,199 @@
+:host {
+  --vflow-bg: #0e0e0e;
+  --vflow-surface: #181818;
+  --vflow-surface-2: #212121;
+  --vflow-primary: #55fe7e;
+  --vflow-text-dim: #a8a8a8;
+  --vflow-border: rgba(115, 115, 115, 0.35);
+}
+
+.about-header ion-toolbar {
+  --background: rgba(8, 8, 8, 0.74);
+  --color: #ffffff;
+  --border-color: transparent;
+  backdrop-filter: blur(12px);
+}
+
+.about-header ion-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.about-content {
+  --background: var(--vflow-bg);
+  --color: #ffffff;
+}
+
+.hero {
+  padding: 88px 20px 24px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(85, 254, 126, 0.2), transparent 38%),
+    linear-gradient(180deg, rgba(85, 254, 126, 0.08) 0%, rgba(14, 14, 14, 0) 55%);
+}
+
+.hero-chip {
+  width: fit-content;
+  border: 1px solid rgba(85, 254, 126, 0.32);
+  color: var(--vflow-primary);
+  background: rgba(85, 254, 126, 0.07);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  line-height: 0.96;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--vflow-primary);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--vflow-text-dim);
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 340px;
+}
+
+.mission-grid {
+  padding: 10px 20px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--vflow-border);
+  padding: 18px;
+  background: var(--vflow-surface);
+}
+
+.card.mission {
+  background: linear-gradient(145deg, rgba(85, 254, 126, 0.08), rgba(24, 24, 24, 1) 38%);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--vflow-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+}
+
+.card h2 span {
+  color: #7cfcb8;
+}
+
+.card p {
+  margin: 0;
+  color: var(--vflow-text-dim);
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.values-section {
+  padding: 22px 20px 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title-row h3 {
+  margin: 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(85, 254, 126, 0.45), transparent);
+}
+
+.value-card {
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: var(--vflow-surface-2);
+  border: 1px solid rgba(85, 254, 126, 0.12);
+}
+
+.value-card ion-icon {
+  color: var(--vflow-primary);
+  font-size: 20px;
+}
+
+.value-card h4 {
+  margin: 8px 0 6px;
+  font-size: 17px;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--vflow-text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cta {
+  margin: 18px 20px 0;
+  border-radius: 16px;
+  border: 1px solid rgba(85, 254, 126, 0.22);
+  background: #121212;
+  padding: 18px;
+}
+
+.cta h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.cta ion-button {
+  --background: var(--vflow-primary);
+  --color: #0a2210;
+  --box-shadow: 0 6px 22px rgba(85, 254, 126, 0.3);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.about-footer {
+  padding: 24px 20px 36px;
+  color: #777;
+  font-size: 11px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--vflow-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+}

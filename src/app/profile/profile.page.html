@@ -1,0 +1,87 @@
+<ion-content [fullscreen]="true" class="vflow-content">
+  <!-- Header -->
+  <div class="header">
+    <ion-title class="app-title">VFlow</ion-title>
+    <div class="header-actions">
+      <ion-icon name="notifications-outline" class="header-icon"></ion-icon>
+      <div class="avatar-small"></div>
+    </div>
+  </div>
+
+  <!-- Circular Progress -->
+  <div class="progress-container">
+    <svg class="progress-ring" viewBox="0 0 200 200">
+      <circle class="progress-bg" cx="100" cy="100" r="80"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="0" />
+      <circle class="progress-fill" cx="100" cy="100" r="80"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="strokeDashoffset" />
+    </svg>
+    <span class="progress-text">{{ profileProgress }}%</span>
+  </div>
+
+  <!-- Profile Info -->
+  <div class="profile-info">
+    <img src="../../artworks-V2uGkK0poQIKEB41-Ge626w-t500x500.jpg" alt="Profile Picture" class="profile-picture" />
+    <h1 class="profile-name">{{ profileName }}</h1>
+    <p class="profile-title">Senior Motion Architect</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-value">{{ savedCount }}</span>
+      <span class="stat-label">SAVED</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">{{ points }}</span>
+      <span class="stat-label">POINTS</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">{{ lessons }}</span>
+      <span class="stat-label">LESSONS</span>
+    </div>
+  </div>
+
+  <div class="about-us-cta">
+    <button class="about-us-btn" routerLink="/about-us">
+      Learn About VFlow
+      <ion-icon name="arrow-forward-outline"></ion-icon>
+    </button>
+    <button class="logout-btn" type="button" (click)="logout()">
+      Logout
+    </button>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <ion-chip
+      *ngFor="let filter of filters"
+      [class.active]="activeFilter === filter.key"
+      (click)="setFilter(filter.key)">
+      <ion-label>{{ filter.label }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- Asset Cards -->
+  <div class="assets-list">
+    <p class="empty-state" *ngIf="filteredAssets.length === 0">No assets yet. Start exploring to build your vault.</p>
+    <ion-card *ngFor="let asset of filteredAssets" class="asset-card">
+      <div class="asset-thumbnail" [style.backgroundImage]="'url(' + getEncodedAssetUrl(asset.imageUrl) + ')'">
+        <div class="thumbnail-placeholder"></div>
+      </div>
+      <div class="asset-content">
+        <span class="asset-type">{{ asset.type }}</span>
+        <h3 class="asset-title">{{ asset.title }}</h3>
+        <p class="asset-description">{{ asset.description }}</p>
+      </div>
+      <ion-icon
+        class="heart-icon"
+        [name]="asset.favorited ? 'heart' : 'heart-outline'"
+        [class.favorited]="asset.favorited"
+        (click)="toggleFavorite(asset)">
+      </ion-icon>
+    </ion-card>
+  </div>
+</ion-content>

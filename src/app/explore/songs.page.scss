@@ -1,0 +1,289 @@
+:host {
+  display: block;
+  --v-green: #00ff88;
+  --v-bg: #121212;
+  --v-panel: #1e1e1e;
+  --v-border: #2b2b2b;
+  --v-muted: #aaaaaa;
+}
+
+.explore-content {
+  --background: var(--v-bg);
+  --color: #ffffff;
+}
+
+.page-shell {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 12px 10px calc(88px + env(safe-area-inset-bottom));
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00ff88, #00cc6a);
+}
+
+.brand-eyebrow {
+  margin: 1px 0 0;
+  font-size: 0.52rem;
+  letter-spacing: 0.12rem;
+  color: var(--v-muted);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.02rem;
+  font-weight: 700;
+  color: var(--v-green);
+  font-family: 'Space Grotesk', sans-serif;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.45);
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--v-panel);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero {
+  margin-top: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 0.9;
+    font-weight: 900;
+    letter-spacing: 0.01rem;
+    color: #ffffff;
+  }
+
+  span {
+    display: block;
+    color: var(--v-green);
+    font-style: italic;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+  }
+
+  p {
+    max-width: 270px;
+    margin: 12px 0 0;
+    color: var(--v-muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 14px 0 12px;
+  padding-bottom: 4px;
+}
+
+.filter-row ion-chip {
+  margin: 0;
+  --background: var(--v-panel);
+  --color: #ffffff;
+  border: 0;
+  min-height: 28px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.active {
+    --background: var(--v-green);
+    --color: #121212;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+  }
+}
+
+.asset-list {
+  display: grid;
+  gap: 12px;
+}
+
+.asset-card {
+  background: var(--v-panel);
+  border-radius: 12px;
+  border: 0;
+  overflow: hidden;
+}
+
+.asset-visual {
+  height: 132px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 0;
+}
+
+.save-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: rgba(18, 18, 18, 0.82);
+  border: 0;
+}
+
+.asset-copy {
+  padding: 10px 10px 11px;
+
+  h3 {
+    margin: 6px 0 5px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--v-muted);
+  }
+}
+
+.asset-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--v-muted);
+  font-size: 0.6rem;
+}
+
+ion-badge {
+  border-radius: 999px;
+  text-transform: uppercase;
+  font-size: 0.54rem;
+  letter-spacing: 0.05rem;
+  padding: 4px 7px;
+}
+
+ion-badge.overlays {
+  --background: #153322;
+  --color: #64ff94;
+}
+
+ion-badge.luts {
+  --background: #18322d;
+  --color: #8ffff0;
+}
+
+ion-badge.sfx {
+  --background: #313018;
+  --color: #fff38b;
+}
+
+// Overlay Presets
+.thumb-glitch {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-film {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-warmth {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-deepsea {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-cyber {
+  background-size: cover;
+  background-position: center;
+}
+
+// LUTs
+.thumb-tokyo {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-hollywood {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-desert {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-nordic {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-tropical {
+  background-size: cover;
+  background-position: center;
+}
+
+// SFX
+.thumb-meter {
+  background-image:
+    radial-gradient(circle at 75% 22%, rgba(179, 255, 176, 0.35) 0 18%, transparent 18%),
+    linear-gradient(135deg, #2f3a2b 0%, #1a2013 55%, #0d120d 100%);
+}
+
+// Tutorials
+.thumb-lesson {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-sound {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-lighting {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-music {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-workflow {
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb-grading {
+  background-size: cover;
+  background-position: center;
+}

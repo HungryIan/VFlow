@@ -1,0 +1,233 @@
+:host {
+  --v-bg: #0e0e0e;
+  --v-primary: #55fe7e;
+  --v-text-dim: #adaaaa;
+}
+
+.splash-content {
+  --background: var(--v-bg);
+}
+
+.splash-screen {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+}
+
+.splash-screen.exit {
+  opacity: 0;
+  transform: scale(1.03);
+  filter: blur(3px);
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, transparent 10%, rgba(0, 0, 0, 0.95) 100%),
+    radial-gradient(circle, rgba(85, 254, 126, 0.08) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.floor-reflection {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 260px;
+  background: linear-gradient(to bottom, transparent, rgba(85, 254, 126, 0.08));
+  filter: blur(48px);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.content-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.bolt-wrap {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ambient-glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 999px;
+  background: rgba(85, 254, 126, 0.32);
+  filter: blur(55px);
+}
+
+.bolt-wrap img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 45px rgba(85, 254, 126, 0.8));
+  animation: floatPulse 2.2s ease-in-out infinite;
+}
+
+.branding {
+  text-align: center;
+}
+
+.branding h1 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-shadow:
+    -3px 0 1px rgba(255, 0, 80, 0.6),
+    3px 0 1px rgba(0, 255, 255, 0.55),
+    0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.status-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v-primary);
+  box-shadow: 0 0 8px var(--v-primary);
+  animation: blink 1s ease-in-out infinite;
+}
+
+.status-row span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--v-text-dim);
+  opacity: 0.75;
+}
+
+.metadata {
+  position: absolute;
+  bottom: 56px;
+  width: 100%;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.metadata div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metadata small {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: var(--v-text-dim);
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.metadata strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v-primary);
+  opacity: 0.85;
+}
+
+.metadata .right {
+  text-align: right;
+}
+
+.metadata .right strong {
+  color: #ffffff;
+}
+
+.progress-track {
+  position: absolute;
+  bottom: 24px;
+  width: min(320px, calc(100% - 48px));
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(85, 254, 126, 0.14);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(85, 254, 126, 0.2), var(--v-primary));
+  transform-origin: left;
+  animation: loading 2.15s linear forwards;
+}
+
+.line {
+  position: absolute;
+  opacity: 0.18;
+}
+
+.line-a {
+  top: 0;
+  left: 24%;
+  width: 1px;
+  height: 118px;
+  background: linear-gradient(to bottom, transparent, rgba(85, 254, 126, 0.35), transparent);
+}
+
+.line-b {
+  bottom: 0;
+  right: 33%;
+  width: 1px;
+  height: 140px;
+  background: linear-gradient(to top, transparent, rgba(120, 251, 182, 0.26), transparent);
+}
+
+.line-c {
+  top: 22%;
+  right: 0;
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(to left, transparent, rgba(85, 254, 126, 0.3), transparent);
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes loading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

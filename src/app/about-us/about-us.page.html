@@ -1,0 +1,85 @@
+<ion-header class="about-header" translucent>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>About Us</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="about-content">
+  <div class="hero">
+    <div class="hero-chip">The Neon Architect</div>
+    <h1>
+      Crafting the <span>Mobile</span>
+      <br />
+      <span>Scene.</span>
+    </h1>
+    <p>
+      VFlow is a precision ecosystem built for visual storytellers who want
+      cinematic quality at production speed.
+    </p>
+  </div>
+
+  <section class="mission-grid">
+    <article class="card mission">
+      <p class="eyebrow">Our Mission</p>
+      <h2>Empowering editors with <span>premium grade</span> assets.</h2>
+      <p>
+        We remove technical friction so creators can stay in flow and focus on
+        storytelling.
+      </p>
+    </article>
+
+    <article class="card story">
+      <p class="eyebrow">The VFlow Story</p>
+      <h2>Born from necessity.</h2>
+      <p>
+        Built by colorists and VFX artists who wanted an asset hub that is
+        clean, fast, and technically exact.
+      </p>
+    </article>
+  </section>
+
+  <section class="values-section">
+    <div class="title-row">
+      <h3>Core Values</h3>
+      <span class="line"></span>
+    </div>
+
+    <article class="value-card">
+      <ion-icon name="settings-outline"></ion-icon>
+      <h4>Precision</h4>
+      <p>Every asset is tuned for consistency across professional workflows.</p>
+    </article>
+
+    <article class="value-card">
+      <ion-icon name="flash-outline"></ion-icon>
+      <h4>Speed</h4>
+      <p>Fast discovery and deployment with zero creative friction.</p>
+    </article>
+
+    <article class="value-card">
+      <ion-icon name="people-outline"></ion-icon>
+      <h4>Community</h4>
+      <p>A collaborative node for creators to share and improve together.</p>
+    </article>
+  </section>
+
+  <section class="cta">
+    <p class="eyebrow">Join the kinetic flow</p>
+    <h3>High-fidelity assets for high-fidelity creators.</h3>
+    <ion-button fill="solid" (click)="exploreStudio()">
+      Explore Studio
+      <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+    </ion-button>
+  </section>
+
+  <footer class="about-footer">
+    <div class="brand">
+      <ion-icon name="grid-outline"></ion-icon>
+      <span>VFlow Kinetic</span>
+    </div>
+    <p>© 2024 VFlow Kinetic. All rights reserved.</p>
+  </footer>
+</ion-content>

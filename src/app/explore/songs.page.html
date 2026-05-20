@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true" class="explore-content">
+  <div class="page-shell">
+    <section class="brand-header">
+      <div class="brand-left">
+        <div>
+          <h1 class="brand-title">VFlow</h1>
+          <p class="brand-eyebrow">ASSET LIBRARY</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <h2>
+        PREMIUM
+        <span>RESOURCES</span>
+      </h2>
+      <p>High-fidelity presets and assets curated for professional workflows.</p>
+    </section>
+
+    <section class="filter-row">
+      <ion-chip
+        *ngFor="let category of categories"
+        [class.active]="activeCategory === category.key"
+        (click)="setCategory(category.key)">
+        <ion-label>{{ category.label }}</ion-label>
+      </ion-chip>
+    </section>
+
+    <section class="asset-list">
+      <article class="asset-card" *ngFor="let asset of filteredAssets" (click)="openAssetDetail(asset)">
+        <div 
+          class="asset-visual" 
+          [ngClass]="asset.thumbnailClass"
+          [style.backgroundImage]="'url(' + getImageUrl(asset) + ')'">
+          <button
+            class="icon-btn save-btn"
+            type="button"
+            aria-label="Toggle saved asset"
+            (click)="toggleSaved(asset); $event.stopPropagation()">
+            <ion-icon [name]="asset.favorited ? 'bookmark' : 'bookmark-outline'"></ion-icon>
+          </button>
+        </div>
+
+        <div class="asset-copy">
+          <div class="asset-meta">
+            <ion-badge [ngClass]="asset.tag">{{ asset.tag }}</ion-badge>
+            <span>{{ asset.size }}</span>
+          </div>
+          <h3>{{ asset.title }}</h3>
+          <p>{{ asset.description }}</p>
+        </div>
+      </article>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true" class="auth-content signup-screen">
+  <div class="bg-layer node-pattern"></div>
+  <div class="bg-glow top"></div>
+  <div class="bg-glow bottom"></div>
+
+  <header class="topbar">
+    <div class="brand-mini">
+      <ion-icon name="flash"></ion-icon>
+      <span>VFLOW</span>
+    </div>
+    <ion-icon name="grid-outline"></ion-icon>
+  </header>
+
+  <main class="signup-shell">
+    <section class="hero">
+      <h1>BE ONE OF US</h1>
+    </section>
+
+    <form class="signup-form" [formGroup]="signupForm" (ngSubmit)="createAccount()">
+      <div class="field-group">
+        <label>FULL NAME:</label>
+        <div class="field-box">
+          <ion-icon name="person-outline"></ion-icon>
+          <input type="text" placeholder="ENTER FULL NAME" formControlName="fullName" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>EMAIL:</label>
+        <div class="field-box">
+          <ion-icon name="at-outline"></ion-icon>
+          <input type="email" placeholder="EMAIL" formControlName="email" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>PASSWORD:</label>
+        <div class="field-box">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input type="password" placeholder="************" formControlName="password" />
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="signupError">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>{{ signupError }}</span>
+      </div>
+      <button type="submit" class="primary-btn">
+        <span>CREATE ACCOUNT</span>
+        <ion-icon name="arrow-forward"></ion-icon>
+      </button>
+    </form>
+
+    <section class="secondary-actions">
+      <div class="login-link-row">
+        <span>ALREADY HAVE AN ACCOUNT?</span>
+        <a href="#" (click)="goToLogin(); $event.preventDefault()">LOG IN</a>
+      </div>
+
+      <div class="divider">
+        <span>OR SIGN UP WITH</span>
+      </div>
+
+      <div class="social-buttons">
+        <button type="button"><ion-icon name="cloud-circle-outline"></ion-icon></button>
+        <button type="button"><ion-icon name="globe-outline"></ion-icon></button>
+        <button type="button"><ion-icon name="terminal-outline"></ion-icon></button>
+      </div>
+    </section>
+  </main>
+</ion-content>

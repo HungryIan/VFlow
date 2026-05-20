@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true" class="auth-content login-screen">
+  <div class="bg-layer node-pattern"></div>
+  <div class="bg-glow top"></div>
+  <div class="bg-glow bottom"></div>
+
+  <main class="auth-shell">
+    <header class="brand-header">
+      <div class="logo-node">
+        <ion-icon name="flash"></ion-icon>
+      </div>
+      <h1>VFLOW</h1>
+    </header>
+
+    <section class="form-section">
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="field-group">
+          <label>EMAIL:</label>
+          <div class="field-box">
+            <ion-icon name="at-outline" class="field-icon"></ion-icon>
+            <input type="email" formControlName="email" placeholder="-" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>PASSWORD:</label>
+          <div class="field-box">
+            <ion-icon name="lock-closed-outline" class="field-icon"></ion-icon>
+            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="d" />
+            <button type="button" class="toggle-btn" (click)="togglePasswordVisibility()">
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="error-message" *ngIf="loginError">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ loginError }}</span>
+        </div>
+        <button type="submit" class="primary-btn">
+          LOG IN
+          <ion-icon name="arrow-forward"></ion-icon>
+        </button>
+      </form>
+
+      <div class="actions">
+        <a href="#" (click)="forgotPassword(); $event.preventDefault()">FORGOT PASSWORD?</a>
+        <a href="#" class="accent" (click)="signUp(); $event.preventDefault()">SIGN UP</a>
+      </div>
+    </section>
+
+    <section class="social">
+      <div class="divider">
+        <span>OR WITH</span>
+      </div>
+      <div class="social-buttons">
+        <button type="button" (click)="socialLogin('google')"><ion-icon name="logo-google"></ion-icon></button>
+        <button type="button" (click)="socialLogin('facebook')"><ion-icon name="logo-facebook"></ion-icon></button>
+        <button type="button" (click)="socialLogin('apple')"><ion-icon name="logo-apple"></ion-icon></button>
+      </div>
+    </section>
+  </main>
+</ion-content>

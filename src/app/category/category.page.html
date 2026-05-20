@@ -1,0 +1,131 @@
+<ion-content [fullscreen]="true" class="category-content">
+  <!-- List View -->
+  <div class="list-view" *ngIf="!selectedAsset">
+    <!-- Header with Back and Save buttons -->
+    <div class="category-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="category-title" [style.color]="getCategoryColor()">{{ getCategoryTitle() }}</h1>
+      <button class="save-all-btn" (click)="saveAll()">
+        <ion-icon name="bookmark-outline"></ion-icon>
+        <span>Save All</span>
+      </button>
+    </div>
+
+    <!-- Assets Grid -->
+    <div class="assets-container">
+      <div class="assets-count">
+        <span>{{ assets.length }} items</span>
+      </div>
+
+      <div class="assets-grid" *ngIf="assets.length > 0">
+        <article *ngFor="let item of assets" class="asset-card" (click)="viewAssetDetail(item)">
+          <div class="asset-thumb" [style.backgroundImage]="'url(' + getEncodedAssetUrl(item.imageUrl) + ')'">
+            <div class="asset-overlay"></div>
+          </div>
+          <div class="asset-info">
+            <h3>{{ item.title }}</h3>
+            <p class="asset-category" [style.color]="getCategoryColor()">{{ item.category }}</p>
+            <p class="asset-description">{{ item.description }}</p>
+            <p class="asset-size" *ngIf="item.size">{{ item.size }}</p>
+          </div>
+          <button class="save-btn" (click)="toggleSave(item)" [class.saved]="isAssetSaved(item.id)">
+            <ion-icon [name]="isAssetSaved(item.id) ? 'bookmark' : 'bookmark-outline'"></ion-icon>
+            <span>{{ isAssetSaved(item.id) ? 'Saved' : 'Save' }}</span>
+          </button>
+        </article>
+      </div>
+
+      <div class="empty-state" *ngIf="assets.length === 0">
+        <ion-icon name="folder-open-outline"></ion-icon>
+        <p>No assets found in this category.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail View -->
+  <div class="detail-view" *ngIf="selectedAsset">
+    <!-- Header -->
+    <div class="detail-header">
+      <button class="back-btn" (click)="backToList()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="detail-title">{{ getCategoryTitle() }}</h1>
+      <div class="header-spacer"></div>
+    </div>
+
+    <!-- Preview Section -->
+    <div class="preview-section">
+      <div class="asset-preview" [style.backgroundImage]="'url(' + getEncodedAssetUrl(selectedAsset.imageUrl) + ')'">
+        <div class="preview-overlay">
+          <div class="play-icon" *ngIf="selectedAsset.category === 'tutorials'">
+            <ion-icon name="play-outline"></ion-icon>
+          </div>
+        </div>
+        <div class="preview-progress">
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+          <span class="progress-time">00:42 / 02:15</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asset Info Section -->
+    <div class="asset-info-section">
+      <p class="tutorial-label" *ngIf="selectedAsset.category === 'tutorials'">TUTORIAL 062</p>
+      <h1 class="asset-title">{{ selectedAsset.title }}</h1>
+
+      <!-- Asset Details Grid -->
+      <div class="asset-details">
+        <div class="detail-item" *ngIf="selectedAsset.size">
+          <span class="detail-label">FILE SIZE</span>
+          <span class="detail-value">{{ selectedAsset.size }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">SOFTWARE</span>
+          <span class="detail-value">{{ selectedAsset.type }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">TYPE</span>
+          <span class="detail-value">{{ selectedAsset.category }}</span>
+        </div>
+      </div>
+
+      <!-- Grab Asset Button -->
+      <button class="grab-btn" (click)="toggleSaveSelected()">
+        <ion-icon name="download-outline"></ion-icon>
+        <span>{{ isAssetSelectedSaved() ? 'SAVED' : 'GRAB ASSET' }}</span>
+      </button>
+
+      <!-- Comment Section -->
+      <div class="comment-section">
+        <div class="comment-header">
+          <h3><ion-icon name="chatbubble-outline"></ion-icon> ADD A COMMENT</h3>
+        </div>
+        <div class="comment-input-wrapper">
+          <textarea 
+            class="comment-textarea" 
+            placeholder="Share your thoughts about this asset..."
+            [(ngModel)]="commentText"
+            rows="3">
+          </textarea>
+          <button class="submit-comment-btn" (click)="submitComment()" [disabled]="!commentText.trim()">
+            <ion-icon name="send-outline"></ion-icon>
+            <span>POST</span>
+          </button>
+        </div>
+        <div class="user-comments" *ngIf="getCommentsForSelectedAsset().length > 0">
+          <div class="comment-item" *ngFor="let comment of getCommentsForSelectedAsset()">
+            <div class="comment-avatar"></div>
+            <div class="comment-content">
+              <div class="comment-author">You <span class="comment-time">{{ comment.time }}</span></div>
+              <p class="comment-text">{{ comment.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

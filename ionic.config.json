@@ -1,0 +1,7 @@
+{
+  "name": "MusicHubb",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

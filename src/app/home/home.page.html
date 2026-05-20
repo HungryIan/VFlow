@@ -1,0 +1,214 @@
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <main class="dashboard-shell">
+    <header class="topbar">
+      <h1>VFlow</h1>
+    </header>
+
+    <section class="metric-card">
+      <p class="label">Growth Metric</p>
+      <h2>{{ tutorialsMastered | number }}</h2>
+      <h3>Tutorials Mastered</h3>
+      <p class="copy">
+        Your creative efficiency has
+        <span>{{ progress }}%</span>
+        this month. Keep exploring the vault.
+      </p>
+      <div class="vf-mark">VF</div>
+    </section>
+
+    <section class="quick-actions">
+      <button type="button" (click)="viewCategory('presets')">
+        <ion-icon name="grid-outline"></ion-icon>
+        <span>Presets</span>
+      </button>
+      <button type="button" (click)="viewCategory('tutorials')">
+        <ion-icon name="play-outline"></ion-icon>
+        <span>Tutorials</span>
+      </button>
+    </section>
+
+    <section class="feature-list">
+      <article class="feature-card" *ngFor="let card of featuredCards">
+        <img [src]="card.imageUrl" [alt]="card.title" />
+        <div class="overlay"></div>
+        <div class="feature-content">
+          <div>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.subtitle }}</p>
+          </div>
+          <button type="button" (click)="openExplore()">Discover</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="recent-section">
+      <h2><span></span>Recent Assets</h2>
+      <p class="empty-state" *ngIf="recentAssets.length === 0">No assets yet for this account.</p>
+      <div class="recent-grid" *ngIf="recentAssets.length > 0">
+        <article *ngFor="let item of recentAssets" class="recent-card">
+          <div class="thumb" [ngStyle]="getBackgroundImageStyle(item.imageUrl)"></div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.type }}</p>
+          <button type="button" (click)="toggleSaved(item)">
+            <ion-icon name="bookmark-outline"></ion-icon>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Presets Section -->
+    <section class="category-section">
+      <div class="section-header">
+        <h2><span></span>Presets ({{ assetCounts.presets }})</h2>
+        <a class="view-all" (click)="viewCategory('presets')">View All →</a>
+      </div>
+      <div class="category-grid" *ngIf="presetsAssets.length > 0">
+        <article *ngFor="let item of presetsAssets" class="category-card" (click)="viewAssetDetail(item.id)">
+          <div class="thumb" [ngStyle]="getBackgroundImageStyle(item.imageUrl)"></div>
+          <h4>{{ item.title }}</h4>
+          <p class="category-tag">{{ item.category }}</p>
+          <p class="description">{{ item.description }}</p>
+          <p class="size" *ngIf="item.size">{{ item.size }}</p>
+          <button type="button" class="save-btn" (click)="toggleSaved(item); $event.stopPropagation()">
+            <ion-icon name="bookmark-outline"></ion-icon>
+            <span>Save</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section class="category-section">
+      <div class="section-header">
+        <h2><span></span>Tutorials ({{ assetCounts.tutorials }})</h2>
+        <a class="view-all" (click)="viewCategory('tutorials')">View All →</a>
+      </div>
+      <div class="category-grid" *ngIf="tutorialsAssets.length > 0">
+        <article *ngFor="let item of tutorialsAssets" class="category-card" (click)="viewAssetDetail(item.id)">
+          <div class="thumb" [ngStyle]="getBackgroundImageStyle(item.imageUrl)"></div>
+          <h4>{{ item.title }}</h4>
+          <p class="category-tag">{{ item.category }}</p>
+          <p class="description">{{ item.description }}</p>
+          <p class="size" *ngIf="item.size">{{ item.size }}</p>
+          <button type="button" class="save-btn" (click)="toggleSaved(item); $event.stopPropagation()">
+            <ion-icon name="bookmark-outline"></ion-icon>
+            <span>Save</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- LUTs Section -->
+    <section class="category-section">
+      <div class="section-header">
+        <h2><span></span>LUTs ({{ assetCounts.luts }})</h2>
+        <a class="view-all" (click)="viewCategory('luts')">View All →</a>
+      </div>
+      <div class="category-grid" *ngIf="lutsAssets.length > 0">
+        <article *ngFor="let item of lutsAssets" class="category-card" (click)="viewAssetDetail(item.id)">
+          <div class="thumb" [ngStyle]="getBackgroundImageStyle(item.imageUrl)"></div>
+          <h4>{{ item.title }}</h4>
+          <p class="category-tag">{{ item.category }}</p>
+          <p class="description">{{ item.description }}</p>
+          <p class="size" *ngIf="item.size">{{ item.size }}</p>
+          <button type="button" class="save-btn" (click)="toggleSaved(item); $event.stopPropagation()">
+            <ion-icon name="bookmark-outline"></ion-icon>
+            <span>Save</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sound Effects Section -->
+    <section class="category-section">
+      <div class="section-header">
+        <h2><span></span>Sound Effects ({{ assetCounts.sfx }})</h2>
+        <a class="view-all" (click)="viewCategory('sfx')">View All →</a>
+      </div>
+      <div class="category-grid" *ngIf="sfxAssets.length > 0">
+        <article *ngFor="let item of sfxAssets" class="category-card" (click)="viewAssetDetail(item.id)">
+          <div class="thumb" [ngStyle]="getBackgroundImageStyle(item.imageUrl)"></div>
+          <h4>{{ item.title }}</h4>
+          <p class="category-tag">{{ item.category }}</p>
+          <p class="description">{{ item.description }}</p>
+          <p class="size" *ngIf="item.size">{{ item.size }}</p>
+          <button type="button" class="save-btn" (click)="toggleSaved(item); $event.stopPropagation()">
+            <ion-icon name="bookmark-outline"></ion-icon>
+            <span>Save</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Background Music Discovery (iTunes API) ── -->
+    <section class="category-section music-section">
+      <div class="section-header">
+        <h2>
+          <span></span>
+          Background Music
+        </h2>
+        <span class="music-badge">30s Preview</span>
+      </div>
+
+      <!-- Loading state -->
+      <div class="music-loading" *ngIf="musicLoading()">
+        <ion-spinner name="dots" color="success"></ion-spinner>
+        <p>Fetching tracks…</p>
+      </div>
+
+      <!-- Track list -->
+      <div class="music-list" *ngIf="!musicLoading()">
+        <article
+          class="music-row"
+          *ngFor="let track of musicTracks()"
+          [class.is-playing]="isPlaying(track.trackId)"
+        >
+          <!-- Top row: art + info + meta -->
+          <div class="music-row__top" (click)="togglePlay(track)">
+            <!-- Artwork -->
+            <div class="music-art">
+              <img [src]="track.artworkUrl100" [alt]="track.trackName" />
+              <div class="music-art__overlay">
+                <ion-icon
+                  [name]="isPlaying(track.trackId) ? 'pause-circle-outline' : 'play-circle-outline'"
+                ></ion-icon>
+              </div>
+            </div>
+
+            <!-- Info -->
+            <div class="music-info">
+              <p class="music-title">{{ track.trackName }}</p>
+              <p class="music-artist">{{ track.artistName }}</p>
+              <p class="music-album">{{ track.collectionName }}</p>
+            </div>
+
+            <!-- Duration + playing bar -->
+            <div class="music-meta">
+              <span class="music-duration">{{ formatDuration(track.trackTimeMillis) }}</span>
+              <div class="music-bars" *ngIf="isPlaying(track.trackId)">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download button -->
+          <button
+            type="button"
+            class="music-download-btn"
+            (click)="downloadTrack(track, $event)"
+            [disabled]="isDownloading(track.trackId)"
+          >
+            <ion-icon name="download-outline"></ion-icon>
+            <span>{{ isDownloading(track.trackId) ? 'Saving…' : 'Download Preview' }}</span>
+          </button>
+        </article>
+      </div>
+
+      <p class="music-attribution">
+        Previews via
+        <a href="https://performance-partners.apple.com/search-api" target="_blank" rel="noopener">iTunes Search API</a>
+      </p>
+    </section>
+
+  </main>
+</ion-content>

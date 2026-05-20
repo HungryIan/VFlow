@@ -1,0 +1,52 @@
+<ion-content [fullscreen]="true" class="saved-content">
+  <header class="saved-header">
+    <div class="title-group">
+      <button class="icon-btn" type="button" aria-label="Back" (click)="openExplore()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1>Saved Assets</h1>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Search" (click)="openExplore()">
+      <ion-icon name="search-outline"></ion-icon>
+    </button>
+  </header>
+
+  <main class="saved-main">
+    <section class="filter-row">
+      <ion-chip
+        *ngFor="let filter of filters"
+        [class.active]="activeFilter === filter"
+        (click)="setFilter(filter)"
+      >
+        <ion-label>{{ filter }}</ion-label>
+      </ion-chip>
+    </section>
+
+    <section class="asset-list">
+      <p class="empty-state" *ngIf="filteredAssets.length === 0">No saved assets yet.</p>
+      <article class="asset-card" *ngFor="let asset of filteredAssets" (click)="openAssetDetail(asset)">
+        <div class="thumbnail-wrap">
+          <img [src]="asset.imageUrl" [alt]="asset.title" />
+          <div class="overlay"></div>
+          <button class="favorite-btn" type="button" aria-label="Toggle save" (click)="toggleSaved(asset)">
+            <ion-icon name="heart"></ion-icon>
+          </button>
+          <span class="category-badge">{{ asset.type }}</span>
+        </div>
+
+        <div class="asset-body">
+          <div>
+            <h3>{{ asset.title }}</h3>
+            <p>{{ asset.description }}</p>
+          </div>
+          <div class="asset-meta">
+            <span>SAVED</span>
+            <button type="button" aria-label="More options">
+              <ion-icon name="ellipsis-vertical"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</ion-content>

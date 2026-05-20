@@ -1,0 +1,79 @@
+<ion-content [fullscreen]="true" class="asset-detail-content" *ngIf="asset">
+  <div class="modal-overlay" (click)="closeModal()"></div>
+  
+  <div class="asset-detail-modal">
+    <!-- Close Button -->
+    <button class="close-btn" (click)="closeModal()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <!-- Preview Section -->
+    <div class="preview-section">
+      <div class="asset-preview" [style.backgroundImage]="'url(' + getEncodedAssetUrl(asset.imageUrl) + ')'">
+        <div class="preview-overlay">
+          <div class="play-icon" *ngIf="asset.category === 'tutorials'">
+            ▶
+          </div>
+        </div>
+      </div>
+      <div class="preview-label" [style.color]="getCategoryColor()">
+        {{ getCategoryLabel() }}
+      </div>
+    </div>
+
+    <!-- Asset Info Section -->
+    <div class="asset-info">
+      <h1 class="asset-title">{{ asset.title }}</h1>
+      <p class="asset-description">{{ asset.description }}</p>
+
+      <!-- Asset Details -->
+      <div class="asset-details">
+        <div class="detail-item" *ngIf="asset.size">
+          <span class="detail-label">FILE SIZE</span>
+          <span class="detail-value">{{ asset.size }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">SOFTWARE</span>
+          <span class="detail-value">{{ asset.type }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">TYPE</span>
+          <span class="detail-value">{{ asset.category }}</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="grab-btn" (click)="toggleSave()">
+          <ion-icon name="bookmark-outline"></ion-icon>
+          <span>{{ isSaved ? 'SAVED' : 'SAVE ASSET' }}</span>
+        </button>
+        <button class="secondary-btn" (click)="shareAsset()" title="Share">
+          <ion-icon name="share-outline"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Features/Tags -->
+      <div class="features-section" *ngIf="asset.tag">
+        <h3>Features</h3>
+        <div class="tag-list">
+          <span class="tag">{{ asset.tag }}</span>
+          <span class="tag">{{ asset.category }}</span>
+        </div>
+      </div>
+
+      <!-- Community Section -->
+      <div class="community-section">
+        <h3>Community Insights</h3>
+        <p class="community-text">24 Comments</p>
+        <div class="comments-sample">
+          <div class="comment">
+            <div class="comment-author">Creator</div>
+            <div class="comment-text">This asset is perfect for creative projects. Fully customizable and optimized for performance.</div>
+            <div class="comment-time">Just now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,105 @@
+<ion-header class="tutorial-header">
+  <ion-toolbar class="tutorial-toolbar">
+    <div class="header-content">
+      <h1>TUTORIAL FLOW</h1>
+      <span class="progress-badge">{{ Math.round(overallProgress * 100) }}% COMPLETE</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tutorial-content">
+  <div class="tutorial-container">
+    <!-- Vertical Flow Timeline -->
+    <div class="tutorial-flow">
+      <div
+        *ngFor="let t of allTutorials; let i = index"
+        class="flow-item"
+        [class.completed]="i < currentTutorialIndex"
+        [class.active]="i === currentTutorialIndex"
+        [class.upcoming]="i > currentTutorialIndex"
+        (click)="selectTutorial(i)"
+      >
+        <!-- Line connecting items -->
+        <div class="flow-line" *ngIf="i < allTutorials.length - 1"></div>
+
+        <!-- Item circle with icon -->
+        <div class="flow-circle">
+          <div *ngIf="i < currentTutorialIndex" class="checkmark">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+          </div>
+          <div *ngIf="i === currentTutorialIndex" class="active-icon">
+            <ion-icon [name]="t.icon"></ion-icon>
+          </div>
+          <div *ngIf="i > currentTutorialIndex" class="upcoming-icon">
+            <ion-icon [name]="t.icon"></ion-icon>
+          </div>
+        </div>
+
+        <!-- Item content -->
+        <div class="flow-content">
+          <span class="flow-number">{{ i + 1 | number: '2.0-0' }}</span>
+
+          <h3 class="flow-title">{{ t.title }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Tutorial Steps -->
+    <div class="current-tutorial" *ngIf="currentTutorial">
+      <div class="tutorial-header-section">
+        <h2>{{ currentTutorial.title }}</h2>
+        <p class="tutorial-subtitle">{{ currentTutorial.subtitle }}</p>
+      </div>
+
+      <!-- Steps Progress -->
+      <div class="steps-section">
+        <h4 class="steps-title">Steps</h4>
+        <div class="steps-list">
+          <div
+            *ngFor="let step of currentTutorial.steps; let i = index"
+            class="step-item"
+            [class.active]="i === currentStepIndex"
+          >
+            <div class="step-number">{{ i + 1 }}</div>
+            <div class="step-info">
+              <p class="step-name">{{ step.title }}</p>
+              <p class="step-desc">{{ step.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="previousTutorial()"
+          [disabled]="currentTutorialIndex === 0"
+        >
+          ← Back
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="nextTutorial()"
+          [disabled]="currentTutorialIndex === allTutorials.length - 1"
+        >
+          Next →
+        </button>
+      </div>
+
+      <!-- Complete Button -->
+      <button
+        type="button"
+        class="btn btn-success btn-complete"
+        (click)="completeTutorial()"
+        *ngIf="currentTutorialIndex === allTutorials.length - 1"
+      >
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Complete All Tutorials
+      </button>
+    </div>
+  </div>
+</ion-content>
+

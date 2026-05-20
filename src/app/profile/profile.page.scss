@@ -1,0 +1,280 @@
+.vflow-content {
+  --background: #121212;
+  --color: #ffffff;
+  padding-bottom: 80px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 8px;
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #00ff88;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  flex: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.avatar-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00ff88, #00cc6a);
+}
+
+/* Circular Progress */
+.progress-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 24px auto 16px;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-bg {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 8;
+}
+
+.progress-fill {
+  fill: none;
+  stroke: #00ff88;
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.5));
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #00ff88;
+  color: #121212;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Profile Info */
+.profile-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-name {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.profile-title {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin: 0;
+}
+
+/* Stats */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.about-us-cta {
+  padding: 0 20px;
+  margin-bottom: 22px;
+}
+
+.about-us-btn {
+  width: 100%;
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(0, 255, 136, 0.05));
+  color: #f5fff9;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.18);
+}
+
+.about-us-btn ion-icon {
+  font-size: 18px;
+}
+
+.logout-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 115, 81, 0.35);
+  background: rgba(255, 115, 81, 0.08);
+  color: #ff9a80;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e1e1e;
+  padding: 12px 20px;
+  border-radius: 12px;
+  min-width: 80px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00ff88;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+ion-chip {
+  --background: #1e1e1e;
+  --color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  ion-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &.active {
+    --background: #00ff88;
+    --color: #121212;
+  }
+}
+
+/* Asset Cards */
+.assets-list {
+  padding: 0 20px;
+}
+
+.empty-state {
+  margin: 0 0 12px;
+  color: #8f8f8f;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.asset-card {
+  display: flex;
+  background: #1e1e1e;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+  --background: #1e1e1e;
+}
+
+.asset-thumbnail {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  margin-right: 16px;
+}
+
+.thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+}
+
+.asset-content {
+  flex: 1;
+}
+
+.asset-type {
+  font-size: 10px;
+  color: #00ff88;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.asset-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 4px 0;
+  color: #ffffff;
+}
+
+.asset-description {
+  font-size: 12px;
+  color: #aaaaaa;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.heart-icon {
+  font-size: 24px;
+  color: #555555;
+  cursor: pointer;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  transition: all 0.2s ease;
+
+  &.favorited {
+    color: #00ff88;
+    filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.6));
+  }
+}
